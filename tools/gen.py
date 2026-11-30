@@ -51,16 +51,122 @@ COUNTRIES = [("Aldovia", "ALV"), ("Brendola", "BRN"), ("Corvand", "CRV"), ("Delm
              ("Moravia Minor", "MRV"), ("Norvia", "NRV"), ("Ostrelia", "OST"), ("Pelloria", "PLR"),
              ("Quintara", "QNT"), ("Rovanda", "RVD"), ("Sundara", "SND"), ("Tavria", "TVR"),
              ("Umbria Verde", "UMB"), ("Vandoria", "VND"), ("Westara", "WST"), ("Xanthea", "XNT"),
-             ("Ylloria", "YLR"), ("Zorvania", "ZRV"), ("Ashkara", "ASK"), ("Belmora", "BLM")]
+             ("Ylloria", "YLR"), ("Zorvania", "ZRV"), ("Ashkara", "ASK"), ("Belmora", "BLM"),
+             ("Ambriola", "AMB"), ("Belviola", "BEL"), ("Cindorla", "CIN"), ("Dorvalla", "DOR"), ("Elmshala", "ELM"), ("Frelinla", "FRE"), ("Grandila", "GRA"), ("Hollivala", "HOL"), ("Iskarnla", "ISK"), ("Jelmarla", "JEL"), ("Krovanla", "KRO"), ("Lindorla", "LIN"), ("Mirevala", "MIR"), ("Norsella", "NOR"), ("Ombrella", "OMB"), ("Pelvorla", "PEL"), ("Quenvala", "QUE"), ("Ravella", "RAV"), ("Solmerla", "SOL"), ("Torvanla", "TOR"), ("Ulvemla", "ULV"), ("Velanila", "VEL"), ("Windella", "WIN"), ("Xervanla", "XER"), ("Yondola", "YON"), ("Zelvola", "ZEL"), ("Arvandla", "ARV"), ("Brontila", "BRO"), ("Calderla", "CAL"), ("Dravola", "DRA"), ("Elowela", "ELO"), ("Fravala", "FRA"), ("Glavarla", "GLA"), ("Havenmla", "HAV"), ("Iravatla", "IRA"), ("Jovandla", "JOV"), ("Kervella", "KER"), ("Lombala", "LOM"), ("Melvarla", "MEL"), ("Norvanla", "NOL"), ("Orviela", "ORV"), ("Pravala", "PRA"), ("Qelvola", "QEL"), ("Rimvalla", "RIM"), ("Stellvla", "STE"), ("Torvalela", "TOL"), ("Uzvarla", "UZV"), ("Vinmarla", "VIN"), ("Wilverla", "WIL"), ("Xalvala", "XAL"), ("Yervanla", "YER"), ("Zolvela", "ZOL"), ("Andrevla", "AND"), ("Bosvella", "BOS"), ("Corvella", "COR"), ("Danvella", "DAN"), ("Ervanla", "ERV"), ("Forvella", "FOR"), ("Garvella", "GAR"), ("Hervanla", "HER"), ("Invellla", "INV"), ("Jarvella", "JAR"), ("Korvella", "KOR"), ("Larvella", "LAR"), ("Morvella", "MOR"), ("Narvella", "NAR"), ("Orvanla", "ORL"), ("Parvella", "PAR"), ("Quirvella", "QUI"), ("Rorvella", "ROR"), ("Sorvella", "SOR"), ("Tervella", "TER")]
 SERIES = [("SP.POP.TOTL", "Persons"), ("NY.GDP.MKTP.CD", "Current US dollars"),
           ("SH.DYN.MORT", "Per 1,000 live births"), ("SE.PRM.ENRL", "Students enrolled"),
-          ("AG.LND.AGRI.K2", "Square kilometres"), ("IT.CEL.SETS", "Mobile subscriptions")]
+          ("AG.LND.AGRI.K2", "Square kilometres"), ("IT.CEL.SETS", "Mobile subscriptions"),
+          ("EG.ELC.ACCS.TOTL", "Percent of population"), ("SH.STA.BRTW", "Per 1,000 live births"), ("SE.SEC.ENRL", "Students enrolled"), ("AG.PRD.CREL", "Tonnes"), ("IT.NET.USER", "Percent of population"), ("EN.ATM.CO2E", "Kilotonnes"), ("FP.CPI.TOTL", "Index value"), ("NE.EXP.GNFS", "Percent of GDP"), ("SP.DYN.LE00", "Years"), ("SH.XPD.CHEX", "Current US dollars"), ("SE.ADT.LITR", "Percent of adults"), ("AG.LND.CREL", "Hectares"), ("IS.SHP.GOOD.TU", "Tonnes"), ("TX.VAL.TECH", "Current US dollars"), ("EN.POP.DNST", "Persons per square kilometre"), ("GC.TAX.TOTL", "Current local units"), ("IC.BUS.EASE", "Index value"), ("SL.TLF.TOTL", "Persons")]
 STUDENT_NAMES_BN = ["রিমু", "তাসনিম", "জাহিদ", "আফসানা", "মিতু", "সজীব", "নুসরাত", "রাকিব",
                     "ফারিয়া", "তানভীর", "শিমুল", "মাহি", "অন্তরা", "পায়েল", "সুমন"]
 STUDENT_NAMES_EN = ["Ayaan", "Nabila", "Rohan", "Sara", "Imran", "Lina", "Farhan", "Zara",
                     "Kabir", "Mina", "Arif", "Tara", "Nishat", "Rifat", "Anika"]
 OFFICES_BN = ["সবুজ পথ সড়ক কর্মসূচি", "নীলকুঠি ঘাট সংস্কার", "দুধপাশা সেচ প্রকল্প",
               "শাপলা পুকুর উন্নয়ন", "মেঘলা গ্রন্থাগার", "তালতলা বাজার পুনর্বাসন"]
+
+# ---------- topic layer: 1000 unique (sector x fictional place) topics ----------
+SECTORS = [("handloom weaving", "\u09a4\u09be\u0981\u09a4 \u09ac\u09c1\u09a8\u09a8"),
+           ("jute trading", "\u09aa\u09be\u099f \u0986\u09ae\u09a6\u09be\u09a8\u09bf-\u09b0\u09aa\u09cd\u09a4\u09be\u09a8\u09bf"),
+           ("poultry feed", "\u09aa\u09cb\u09b2\u099f\u09cd\u09b0\u09bf \u09ab\u09bf\u09a1"),
+           ("dairy chilling", "\u09a6\u09c1\u0997\u09cd\u09a7 \u099a\u09bf\u09b2\u09bf\u0982"),
+           ("shrimp farming", "\u099a\u09bf\u0982\u09dc\u09bf \u0996\u09be\u09ae\u09be\u09b0"),
+           ("bicycle assembly", "\u09b8\u09be\u0987\u0995\u09c7\u09b2 \u0985\u09cd\u09af\u09be\u09b8\u09c7\u09ae\u09cd\u09ac\u09b2\u09bf"),
+           ("ceramic tableware", "\u09b8\u09bf\u09b0\u09be\u09ae\u09bf\u0995 \u099f\u09c7\u09ac\u09b2\u0993\u09df\u09cd\u09af\u09be\u09b0"),
+           ("pharmaceutical distribution", "\u09ab\u09be\u09b0\u09cd\u09ae\u09be \u09a1\u09bf\u09b8\u09cd\u099f\u09cd\u09b0\u09bf\u09ac\u09bf\u0989\u09b6\u09a8"),
+           ("wooden furniture", "\u0995\u09be\u09a0\u09c7\u09b0 \u09ab\u09be\u09b0\u09cd\u09a8\u09bf\u099a\u09be\u09b0"),
+           ("commercial printing", "\u0995\u09ae\u09be\u09b0\u09cd\u09b6\u09bf\u09df\u09be\u09b2 \u09aa\u09cd\u09b0\u09bf\u09a8\u09cd\u099f\u09bf\u0982"),
+           ("steel fabrication", "\u09b8\u09cd\u099f\u09bf\u09b2 \u09ab\u09cd\u09af\u09be\u09ac\u09cd\u09b0\u09bf\u0995\u09c7\u09b6\u09a8"),
+           ("footwear manufacturing", "\u099c\u09c1\u09a4\u09be \u0989\u09ce\u09aa\u09be\u09a6\u09a8"),
+           ("cold storage", "\u0995\u09cb\u09b2\u09cd\u09a1 \u09b8\u09cd\u099f\u09cb\u09b0\u09c7\u099c"),
+           ("rice milling", "\u099a\u09be\u09b2\u0995\u09b2"),
+           ("fishing trawlers", "\u09ae\u09be\u099b \u09a7\u09b0\u09be \u099f\u09cd\u09b0\u09b2\u09be\u09b0"),
+           ("garment accessories", "\u0997\u09be\u09b0\u09cd\u09ae\u09c7\u09a8\u09cd\u099f\u09b8 \u0985\u09cd\u09af\u09be\u0995\u09cd\u09b8\u09c7\u09b8\u09b0\u09bf\u099c"),
+           ("plastic recycling", "\u09aa\u09cd\u09b2\u09be\u09b8\u09cd\u099f\u09bf\u0995 \u09b0\u09bf\u09b8\u09be\u0987\u0995\u09b2\u09bf\u0982"),
+           ("tile manufacturing", "\u099f\u09be\u0987\u09b2\u09b8 \u0989\u09ce\u09aa\u09be\u09a6\u09a8"),
+           ("tea processing", "\u099a\u09be \u09aa\u09cd\u09b0\u09b8\u09c7\u09b8\u09bf\u0982"),
+           ("salt refining", "\u09b2\u09ac\u09a3 \u09b6\u09cb\u09a7\u09a8"),
+           ("cement distribution", "\u09b8\u09bf\u09ae\u09c7\u09a8\u09cd\u099f \u09a1\u09bf\u09b8\u09cd\u099f\u09cd\u09b0\u09bf\u09ac\u09bf\u0989\u09b6\u09a8"),
+           ("electrical fittings", "\u0987\u09b2\u09c7\u0995\u099f\u09cd\u09b0\u09bf\u0995\u09cd\u09af\u09be\u09b2 \u09ab\u09bf\u099f\u09bf\u0982\u09b8"),
+           ("paint manufacturing", "\u09b0\u0982 \u0989\u09ce\u09aa\u09be\u09a6\u09a8"),
+           ("paper conversion", "\u0995\u09be\u0997\u099c \u09b0\u09c2\u09aa\u09be\u09a8\u09cd\u09a4\u09b0"),
+           ("spice grinding", "\u09ae\u09b8\u09b2\u09be \u0997\u09cd\u09b0\u09be\u0989\u09a8\u09cd\u09a1\u09bf\u0982")]
+PLACES = [("Dhanshiri Corridor", "\u09a7\u09be\u09a8\u09b6\u09bf\u09b0\u09bf \u0995\u09b0\u09bf\u09a1\u09b0"),
+          ("Nolua Haat", "\u09a8\u09b2\u09c1\u09df\u09be \u09b9\u09be\u099f"),
+          ("Moynakol", "\u09ae\u09df\u09a8\u09be\u0995\u09b2"),
+          ("Shalkuri", "\u09b6\u09be\u09b2\u0995\u09c1\u09dc\u09bf"),
+          ("Kantatala", "\u0995\u09be\u0981\u099f\u09be\u09a4\u09b2\u09be"),
+          ("Paddanga", "\u09aa\u09a6\u09cd\u09ae\u09a1\u09be\u0999\u09cd\u0997\u09be"),
+          ("Jhorjhoria", "\u099d\u09b0\u099d\u09b0\u09bf\u09df\u09be"),
+          ("Borshakona", "\u09ac\u09b0\u09cd\u09b7\u09be\u0995\u09cb\u09a8\u09be"),
+          ("Titlikhal", "\u09a4\u09bf\u09a4\u09b2\u09c0\u0996\u09be\u09b2"),
+          ("Rupnogor", "\u09b0\u09c2\u09aa\u09a8\u0997\u09b0"),
+          ("Chitolbun", "\u099a\u09bf\u09a4\u09b2\u09ac\u09c1\u09a8"),
+          ("Hasanahat", "\u09b9\u09be\u09b8\u09a8\u09be\u09b9\u09be\u099f"),
+          ("Shukchori", "\u09b6\u09c1\u0995\u099b\u09dc\u09bf"),
+          ("Gorurampur", "\u0997\u09b0\u09c1\u09dc\u09be\u09ae\u09aa\u09c1\u09b0"),
+          ("Meghladanga", "\u09ae\u09c7\u0998\u09b2\u09be\u09a1\u09be\u0999\u09cd\u0997\u09be"),
+          ("Durgashor", "\u09a6\u09c1\u09b0\u09cd\u0997\u09be\u09b8\u09b0"),
+          ("Kalindipara", "\u0995\u09be\u09b2\u09bf\u09a8\u09cd\u09a6\u09c0\u09aa\u09a1\u09bc\u09be"),
+          ("Surmapara", "\u09b8\u09c1\u09b0\u09ae\u09be\u09aa\u09a1\u09bc\u09be"),
+          ("Palashtoli", "\u09aa\u09b2\u09be\u09b6\u09a4\u09b2\u09c0"),
+          ("Beltoli", "\u09ac\u09c7\u09b2\u09a4\u09b2\u09c0"),
+          ("Shimulbag", "\u09b6\u09bf\u09ae\u09c1\u09b2\u09ac\u09be\u0997"),
+          ("Nadiakona", "\u09a8\u09a6\u09c0\u09df\u09be\u0995\u09cb\u09a8\u09be"),
+          ("Tengrahat", "\u099f\u09c7\u0982\u09b0\u09be\u09b9\u09be\u099f"),
+          ("Chandpura", "\u099a\u09be\u0981\u09a6\u09aa\u09c1\u09b0\u09be"),
+          ("Gabtalia", "\u0997\u09be\u09ac\u09a4\u09b2\u09c0\u09df\u09be"),
+          ("Bhoradanga", "\u09ad\u09b0\u09be\u09a1\u09be\u0999\u09cd\u0997\u09be"),
+          ("Kushlia", "\u0995\u09c1\u09b6\u09b2\u09bf\u09df\u09be"),
+          ("Sonatla", "\u09b8\u09cb\u09a8\u09be\u09a4\u09b2\u09be"),
+          ("Darponganj", "\u09a6\u09b0\u09cd\u09aa\u09a3\u0997\u099e\u09cd\u099c"),
+          ("Utholi", "\u0989\u09a5\u09b2\u09c0"),
+          ("Jhikari", "\u099d\u09bf\u0995\u09be\u09b0\u09bf"),
+          ("Taltala", "\u09a4\u09be\u09b2\u09a4\u09b2\u09be"),
+          ("Rupshadanga", "\u09b0\u09c2\u09aa\u09b8\u09be\u09a1\u09be\u0999\u09cd\u0997\u09be"),
+          ("Baghamara", "\u09ac\u09be\u0998\u09be\u09ae\u09be\u09b0\u09be"),
+          ("Shiulia", "\u09b6\u09bf\u09df\u09c1\u09b2\u09bf\u09df\u09be"),
+          ("Panthapara", "\u09aa\u09a8\u09cd\u09a5\u09aa\u09a1\u09bc"),
+          ("Madhabtoli", "\u09ae\u09be\u09a7\u09ac\u09a4\u09b2\u09c0"),
+          ("Choruipara", "\u099a\u09dc\u09c1\u0987\u09aa\u09a1\u09bc"),
+          ("Nilambazar", "\u09a8\u09c0\u09b2\u09be\u09ae\u09ac\u09be\u099c\u09be\u09b0"),
+          ("Bunohash", "\u09ac\u09c1\u09a8\u09cb\u09b9\u09be\u09b8")]
+assert len(SECTORS) * len(PLACES) >= 1000, len(SECTORS) * len(PLACES)
+TOPIC = None
+BN_BUYER_SUFFIX = ["\u099f\u09cd\u09b0\u09c7\u09a1\u09be\u09b0\u09cd\u09b8", "\u098f\u09a8\u09cd\u099f\u09be\u09b0\u09aa\u09cd\u09b0\u09be\u0987\u099c", "\u09b8\u09ae\u09bf\u09a4\u09bf", "\u0995\u09b0\u09cd\u09aa\u09cb\u09b0\u09c7\u09b6\u09a8", "\u098f\u099c\u09c7\u09a8\u09cd\u09b8\u09bf"]
+BN_SUPPLIER_SUFFIX = ["\u0993\u09df\u09be\u09b0\u09cd\u0995\u09b6\u09aa", "\u09b8\u09be\u09aa\u09cd\u09b2\u09be\u09df\u09be\u09b0", "\u09ae\u09bf\u09b2", "\u09b8\u09cd\u099f\u09cb\u09b0", "\u0987\u0989\u09a8\u09bf\u099f"]
+EN_CO_SUFFIX = ["Holdings", "Works", "Cooperative", "Ltd", "Group"]
+
+
+def set_topic(zip_idx):
+    global TOPIC
+    sec = SECTORS[(zip_idx - 1) % len(SECTORS)]
+    plc = PLACES[((zip_idx - 1) // len(SECTORS)) % len(PLACES)]
+    TOPIC = {"sector_en": sec[0], "sector_bn": sec[1], "place_en": plc[0], "place_bn": plc[1]}
+
+
+def topic_buyer_bn(rng):
+    if TOPIC is None:
+        return rng.choice(BUYERS_BN)
+    return "%s %s %s" % (TOPIC["place_bn"], TOPIC["sector_bn"], rng.choice(BN_BUYER_SUFFIX))
+
+
+def topic_supplier_bn(rng):
+    if TOPIC is None:
+        return rng.choice(SUPPLIERS_BN)
+    return "%s %s %s" % (TOPIC["place_bn"], TOPIC["sector_bn"], rng.choice(BN_SUPPLIER_SUFFIX))
+
+
+def topic_company_en(rng, fallback_idx=None):
+    if TOPIC is None:
+        return EN_COMPANIES[fallback_idx % len(EN_COMPANIES)]
+    return "%s %s %s" % (TOPIC["place_en"], TOPIC["sector_en"], rng.choice(EN_CO_SUFFIX))
+
+
+def topic_office_bn(rng):
+    if TOPIC is None:
+        return rng.choice(OFFICES_BN)
+    return "%s %s" % (TOPIC["place_bn"], rng.choice(OFFICES_BN))
+
 
 
 # ---------------------------------------------------------------- helpers
@@ -125,6 +231,16 @@ def trace_row(rid, cid, lang, family, eid, exhibit_text, line_text, claims, targ
 def emit(cid, lang, domain, difficulty, family, workplace, messages, exhibits, wp_path,
          obligations, results, expected_checks, recompute, school_tag=None):
     d = "cases/" + cid
+    if TOPIC is not None:
+        if lang == "bn":
+            ctx = " \u09aa\u09cd\u09b0\u09c7\u0995\u09cd\u09b7\u09be\u09aa\u09a4: %s \u0996\u09be\u09a4 \u2014 %s \u098f\u09b2\u09be\u0995\u09be (\u0995\u09be\u09b2\u09cd\u09aa\u09a8\u09bf\u0995 \u099f\u09aa\u09bf\u0995)\u0964" % (TOPIC["sector_bn"], TOPIC["place_bn"])
+        else:
+            ctx = " Context: %s sector in %s (fictional topic)." % (TOPIC["sector_en"], TOPIC["place_en"])
+        workplace = dict(workplace)
+        workplace["trigger"] = workplace["trigger"] + ctx
+        workplace["next_use"] = workplace["next_use"] + ctx
+        exhibits = [(eid, path, title + " \u2014 " + (TOPIC["place_bn"] if lang == "bn" else TOPIC["place_en"]), auth)
+                    for eid, path, title, auth in exhibits]
     write_json_member(d + "/solution/solution.json", {
         "case_id": cid, "status": "solved", "obligations": obligations, "results": results,
         "independent_review": "pending (author self-check only; two-method arithmetic asserted in-generator)"})
@@ -169,8 +285,8 @@ def emit(cid, lang, domain, difficulty, family, workplace, messages, exhibits, w
 # ---------------------------------------------------------------- family: recon
 def gen_recon(rng, idx):
     cid = "bn-gen-recon-%04d" % idx
-    buyer = rng.choice(BUYERS_BN)
-    supplier = rng.choice(SUPPLIERS_BN)
+    buyer = topic_buyer_bn(rng)
+    supplier = topic_supplier_bn(rng)
     month_num = rng.randrange(1, 13)
     month_bn = MONTHS_BN[month_num - 1]
     m = "%02d" % month_num
@@ -307,8 +423,9 @@ def gen_recon(rng, idx):
 # ---------------------------------------------------------------- family: extract
 def gen_extract(rng, idx):
     cid = "en-gen-extract-%04d" % idx
-    cfull = "%s (%s)" % COUNTRIES[idx % len(COUNTRIES)]
-    code_s, unit = SERIES[(idx // len(COUNTRIES)) % len(SERIES)]
+    ci = rng.randrange(len(COUNTRIES))  # rng-drawn so retries explore fresh (country, series) pairs
+    cfull = "%s (%s)" % COUNTRIES[ci]
+    code_s, unit = SERIES[rng.randrange(len(SERIES))]
     for _ in range(400):
         y0 = rng.randrange(2015, 2022)
         years = [y0 + k for k in range(4)]
@@ -328,12 +445,12 @@ def gen_extract(rng, idx):
     d = "cases/" + cid
     path = d + "/exhibit-indicator.txt"
     row_label = "%s | %s | %s" % (cfull, code_s, unit)
-    dc1 = "%s (%s)" % COUNTRIES[(idx + 3) % len(COUNTRIES)]
-    ds1, du1 = SERIES[(idx // len(COUNTRIES) + 2) % len(SERIES)]
-    dc2 = "%s (%s)" % COUNTRIES[(idx + 9) % len(COUNTRIES)]
-    ds2, du2 = SERIES[(idx // len(COUNTRIES) + 4) % len(SERIES)]
+    dc1 = "%s (%s)" % COUNTRIES[(ci + 3) % len(COUNTRIES)]
+    ds1, du1 = SERIES[(ci + 7) % len(SERIES)]
+    dc2 = "%s (%s)" % COUNTRIES[(ci + 9) % len(COUNTRIES)]
+    ds2, du2 = SERIES[(ci + 13) % len(SERIES)]
     lines = [
-        "%s simulated indicator extract (fictional values; training use only)" % COUNTRIES[idx % len(COUNTRIES)][0],
+        "%s simulated indicator extract (fictional values; training use only)" % COUNTRIES[ci][0],
         "%s | %s | %s | %d=%d, %d=%d" % (dc1, ds1, du1, y0, 100000 + 25 * idx, y0 + 1, 101000 + 25 * idx),
         "%s | %s | %s | %d=%d, %d=%d" % (dc2, ds2, du2, y0, 50000 + 17 * idx, y0 + 1, 50600 + 17 * idx),
         "%s | %d=%d, %d=%d, %d=%d, %d=%d" % (row_label, years[0], vals[0], years[1], vals[1],
@@ -488,7 +605,7 @@ def gen_demand(rng, idx):
 # ---------------------------------------------------------------- family: covenant
 def gen_covenant(rng, idx):
     cid = "en-gen-covenant-%04d" % idx
-    company = EN_COMPANIES[idx % len(EN_COMPANIES)]
+    company = topic_company_en(rng, idx)
     lender_a, lender_b = LENDERS[idx % len(LENDERS)]
     for _ in range(400):
         debt_a = rng.randrange(4000000, 11000001, 250000)
@@ -639,7 +756,7 @@ def gen_school(rng, idx, cls, lang):
     bnD, bnE = (bn, lambda s: s) if is_bn else (lambda s: s, lambda s: s)
 
     if kind == "share":
-        dv, q, r = rng.randrange(3, 7), rng.randrange(3, 21), None
+        dv, q, r = rng.randrange(3, 7), rng.randrange(3, 31), None
         r = rng.randrange(0, dv)
         n = dv * q + r
         two_method(Decimal(q), Fraction(n // dv), "share two-method")
@@ -647,10 +764,10 @@ def gen_school(rng, idx, cls, lang):
             msgs = [{"role": "user", "content": "%s \u098f\u09b0 \u0995\u09be\u099b\u09c7 %s \u099f\u09bf \u09ae\u09bf\u09b7\u09cd\u099f\u09bf \u0986\u099b\u09c7\u0964 \u09b8\u09c7 %s \u099c\u09a8 \u09ac\u09a8\u09cd\u09a7\u09c1\u09b0 \u09ae\u09a7\u09cd\u09af\u09c7 \u09b8\u09ae\u09be\u09a8 \u09ad\u09be\u0997 \u0995\u09b0\u09c7 \u09a6\u09bf\u09a4\u09c7 \u099a\u09be\u09af\u09bc\u2014\u09aa\u09cd\u09b0\u09a4\u09cd\u09af\u09c7\u0995\u09c7 \u0995\u09a4\u099f\u09bf \u09aa\u09be\u09ac\u09c7, \u0995\u09a4\u099f\u09bf \u09ac\u09be\u0995\u09bf \u09a5\u09be\u0995\u09ac\u09c7?" % (name, bn(n), bn(dv))},
                     {"role": "assistant", "content": "\u09ad\u09be\u0997\u09ab\u09b2 \u0986\u09b0 \u0985\u09ac\u09b6\u09bf\u09b7\u09cd\u099f \u0986\u09b2\u09be\u09a6\u09be \u09b9\u09bf\u09b8\u09be\u09ac \u0995\u09b0\u09be \u09b9\u09af\u09bc\u2014\u09a7\u09be\u09aa\u09c7 \u09a7\u09aa\u09c7 \u09a6\u09c7\u0996\u09be\u09ac?"},
                     {"role": "user", "content": "\u09b9\u09cd\u09af\u09be\u0981, \u09a7\u09be\u09aa\u09c7 \u09a7\u09be\u09aa\u09c7 \u09a6\u09c7\u0996\u09be\u0993 \u098f\u09ac\u0982 \u09b6\u09c7\u09b7\u09c7 \u09af\u09be\u099a\u09be\u0987 \u0995\u09b0\u09cb\u0964"}]
-            target = ("\u09a7\u09be\u09aa\u09c7 \u09a7\u09be\u09aa\u09c7: %s \u099f\u09bf \u09ae\u09bf\u09b7\u09cd\u099f\u09bf %s \u099c\u09a8\u09c7 \u09ad\u09be\u0997 \u0995\u09b0\u09b2\u09c7 \u09aa\u09cd\u09b0\u09a4\u09cd\u09af\u09c7\u0995\u09c7 %s \u099f\u09bf \u09aa\u09be\u09af\u09bc, \u0995\u09be\u09b0\u09a3 %s \u00d7 %s = %s; "
+            target = ("%s-\u098f\u09b0 \u09a7\u09be\u09aa\u09c7 \u09a7\u09be\u09aa\u09c7: %s \u099f\u09bf \u09ae\u09bf\u09b7\u09cd\u099f\u09bf %s \u099c\u09a8\u09c7 \u09ad\u09be\u0997 \u0995\u09b0\u09b2\u09c7 \u09aa\u09cd\u09b0\u09a4\u09cd\u09af\u09c7\u0995\u09c7 %s \u099f\u09bf \u09aa\u09be\u09af\u09bc, \u0995\u09be\u09b0\u09a3 %s \u00d7 %s = %s; "
                       "\u09b9\u09be\u09a4\u09c7 \u09a5\u09be\u0995\u09c7 %s \u099f\u09bf, \u09af\u09be %s \u098f\u09b0 \u099a\u09c7\u09af\u09bc\u09c7 \u099b\u09cb\u099f \u09ac\u09b2\u09c7 \u0986\u09b0 \u09ad\u09be\u0997 \u0995\u09b0\u09be \u09af\u09be\u09af\u09bc \u09a8\u09be\u0964 \u09af\u09be\u099a\u09be\u0987: %s = %s \u00d7 %s + %s\u0964 "
                       "\u09a6\u09c1\u0987-\u09aa\u09a6\u09cd\u09a7\u09a4\u09bf: \u09aa\u09c1\u09a8\u09b0\u09be\u09ac\u09c3\u09a4\u09cd\u09a4 \u09ac\u09bf\u09af\u09bc\u09cb\u0997 \u0986\u09b0 \u09b2\u09ae\u09cd\u09ac \u09ad\u09be\u0997\u2014\u09a6\u09c1\u099f\u09cb\u09a4\u09c7\u0987 \u09ad\u09be\u0997\u09ab\u09b2 %s, \u0985\u09ac\u09b6\u09bf\u09b7\u09cd\u099f %s\u0964 \u09aa\u09c2\u09b0\u09cd\u09a3 \u09a8\u09cb\u099f: teacher_note\u0964") % (
-                bn(n), bn(dv), bn(q), bn(dv), bn(q), bn(dv * q), bn(r), bn(dv), bn(n), bn(dv), bn(q), bn(r), bn(q), bn(r))
+                name, bn(n), bn(dv), bn(q), bn(dv), bn(q), bn(dv * q), bn(r), bn(dv), bn(n), bn(dv), bn(q), bn(r), bn(q), bn(r))
             wp_text = "\n".join([
                 "\u09b6\u09bf\u0995\u09cd\u09b7\u0995\u09c7\u09b0 \u09a8\u09cb\u099f \u2014 \u09ad\u09be\u0997 \u0993 \u0985\u09ac\u09b6\u09bf\u09b7\u09cd\u099f (\u0995\u09be\u09b2\u09cd\u09aa\u09a8\u09bf\u0995 \u0989\u09a6\u09be\u09b9\u09b0\u09a3)",
                 "",
@@ -666,11 +783,11 @@ def gen_school(rng, idx, cls, lang):
             msgs = [{"role": "user", "content": "%s has %s sweets to share equally among %s friends. How many does each get, and how many are left over?" % (name, n, dv)},
                     {"role": "assistant", "content": "We keep the quotient and the remainder separate - shall I show it step by step?"},
                     {"role": "user", "content": "Yes, step by step, and check it at the end."}]
-            target = ("Step by step: %s sweets shared among %s friends gives each %s, because %s x %s = %s; "
+            target = ("Step by step: %s's %s sweets shared among %s friends gives each %s, because %s x %s = %s; "
                       "%s are left over, and %s is smaller than %s so they cannot be shared further. "
                       "Check: %s = %s x %s + %s. Two methods: repeated subtraction and long division both "
                       "give quotient %s and remainder %s. Full note: teacher_note.") % (
-                n, dv, q, dv, q, dv * q, r, r, dv, n, dv, q, r, q, r)
+                name, n, dv, q, dv, q, dv * q, r, r, dv, n, dv, q, r, q, r)
             wp_text = "\n".join([
                 "Teacher note - sharing division with remainder (fictional example)",
                 "",
@@ -685,17 +802,17 @@ def gen_school(rng, idx, cls, lang):
         recompute = {"kind": "share", "params": {"n": str(n), "d": str(dv)}, "expect": {"q": str(q), "r": str(r)}}
         results = {"kind": kind, "answer": ans, "methods_agree": True}
     elif kind == "unit_fraction":
-        k, q = rng.randrange(3, 9), rng.randrange(4, 26)
+        k, q = rng.randrange(3, 15), rng.randrange(4, 35)
         n = k * q
         two_method(Decimal(q), Fraction(n, k), "unit_fraction two-method")
         if is_bn:
             msgs = [{"role": "user", "content": "%s \u098f\u09b0 \u09ae\u09be %s \u099f\u09bf \u09b0\u09c1\u099f\u09bf %s \u099c\u09a8 \u09b8\u09a6\u09b8\u09cd\u09af\u09c7\u09b0 \u09ae\u09a7\u09cd\u09af\u09c7 \u09b8\u09ae\u09be\u09a8 \u09ad\u09be\u0997 \u0995\u09b0\u09c7 \u09a6\u09bf\u09b2\u09c7\u09a8\u0964 \u09aa\u09cd\u09b0\u09a4\u09cd\u09af\u09c7\u0995\u09c7 \u09ae\u09cb\u099f \u09b0\u09c1\u099f\u09bf\u09b0 \u0995\u09a4 \u0985\u0982\u09b6 \u09aa\u09c7\u09b2\u09cb, \u0986\u09b0 \u09aa\u09cd\u09b0\u09a4\u09cd\u09af\u09c7\u0995\u09c7 \u0995\u09af\u09bc\u099f\u09bf \u0995\u09b0\u09c7 \u09aa\u09c7\u09b2\u09cb?" % (name, bn(n), bn(k))},
                     {"role": "assistant", "content": "\u0985\u0982\u09b6 \u0986\u09b0 \u09b8\u0982\u0996\u09cd\u09af\u09be\u2014\u09a6\u09c1\u099f\u09cb \u0986\u09b2\u09be\u09a6\u09be \u09b2\u09c7\u0996\u09bf\u2014\u09a7\u09be\u09aa\u09c7 \u09a7\u09be\u09aa\u09c7 \u09a6\u09c7\u0996\u09be\u09ac?"},
                     {"role": "user", "content": "\u09b9\u09cd\u09af\u09be\u0981, \u09a6\u09c7\u0996\u09be\u0993\u0964"}]
-            target = ("\u09ae\u09cb\u099f %s \u099f\u09bf \u09b0\u09c1\u099f\u09bf %s \u099c\u09a8\u09c7 \u09ad\u09be\u0997 \u0995\u09b0\u09b2\u09c7 \u09aa\u09cd\u09b0\u09a4\u09cd\u09af\u09c7\u0995\u09c7 \u09ae\u09cb\u099f\u09c7\u09b0 \u09e7/%s \u0985\u0982\u09b6 \u09aa\u09be\u09af\u09bc\u0964 "
+            target = ("%s-\u098f\u09b0 \u09ae\u09be\u09df\u09c7\u09b0 \u09ae\u09cb\u099f %s \u099f\u09bf \u09b0\u09c1\u099f\u09bf %s \u099c\u09a8\u09c7 \u09ad\u09be\u0997 \u0995\u09b0\u09b2\u09c7 \u09aa\u09cd\u09b0\u09a4\u09cd\u09af\u09c7\u0995\u09c7 \u09ae\u09cb\u099f\u09c7\u09b0 \u09e7/%s \u0985\u0982\u09b6 \u09aa\u09be\u09af\u09bc\u0964 "
                       "\u09e7/%s \u0985\u0982\u09b6 \u09ae\u09be\u09a8\u09c7 %s \u00f7 %s = %s \u099f\u09bf \u09b0\u09c1\u099f\u09bf\u0964 \u09af\u09be\u099a\u09be\u0987: %s \u00d7 %s = %s\u0964 "
                       "\u09a6\u09c1\u0987-\u09aa\u09a6\u09cd\u09a7\u09a4\u09bf: \u09ad\u0997\u09cd\u09a8\u09be\u0982\u09b6 \u09b9\u09bf\u09b8\u09be\u09ac (\u09e7/%s) \u0986\u09b0 \u09aa\u09c2\u09b0\u09cd\u09a3\u09b8\u0982\u0996\u09cd\u09af\u09be \u09ad\u09be\u0997\u2014\u09a6\u09c1\u099f\u09cb\u0987 %s \u099f\u09bf \u09a6\u09c7\u0996\u09be\u09af\u09bc\u0964 \u09aa\u09c2\u09b0\u09cd\u09a3 \u09a8\u09cb\u099f: teacher_note\u0964") % (
-                bn(n), bn(k), bn(k), bn(k), bn(n), bn(k), bn(q), bn(k), bn(q), bn(n), bn(k), bn(q))
+                name, bn(n), bn(k), bn(k), bn(k), bn(n), bn(k), bn(q), bn(k), bn(q), bn(n), bn(k), bn(q))
             wp_text = "\n".join([
                 "\u09b6\u09bf\u0995\u09cd\u09b7\u0995\u09c7\u09b0 \u09a8\u09cb\u099f \u2014 \u098f\u0995\u0995 \u09ad\u0997\u09cd\u09a8\u09be\u0982\u09b6 (\u0995\u09be\u09b2\u09cd\u09aa\u09a8\u09bf\u0995 \u0989\u09a6\u09be\u09b9\u09b0\u09a3)",
                 "",
@@ -710,10 +827,10 @@ def gen_school(rng, idx, cls, lang):
             msgs = [{"role": "user", "content": "%s's mother shared %s flatbreads equally among %s family members. What fraction of all the flatbreads does each person get, and how many whole ones is that?" % (name, n, k)},
                     {"role": "assistant", "content": "We keep the fraction and the count separate - shall I show both?"},
                     {"role": "user", "content": "Yes, show both."}]
-            target = ("Sharing %s flatbreads among %s people, each gets 1/%s of the total. "
+            target = ("Sharing %s's %s flatbreads among %s people, each gets 1/%s of the total. "
                       "1/%s of %s means %s / %s = %s whole flatbreads. Check: %s x %s = %s. "
                       "Two methods: the fraction 1/%s and whole-number division both give %s. "
-                      "Full note: teacher_note.") % (n, k, k, k, n, n, k, q, k, q, n, k, q)
+                      "Full note: teacher_note.") % (name, n, k, k, k, n, n, k, q, k, q, n, k, q)
             wp_text = "\n".join([
                 "Teacher note - unit fractions (fictional example)",
                 "",
@@ -727,7 +844,7 @@ def gen_school(rng, idx, cls, lang):
         recompute = {"kind": "unit_fraction", "params": {"n": str(n), "k": str(k)}, "expect": {"each": str(q)}}
         results = {"kind": kind, "answer": ans, "methods_agree": True}
     elif kind == "seq":
-        t0, d0, g = rng.randrange(2, 16), rng.randrange(2, 7), rng.randrange(1, 4)
+        t0, d0, g = rng.randrange(2, 61), rng.randrange(2, 15), rng.randrange(1, 7)
         terms = [t0]
         for i in range(4):
             terms.append(terms[-1] + d0 + i * g)
@@ -775,8 +892,8 @@ def gen_school(rng, idx, cls, lang):
         recompute = {"kind": "seq", "params": {"terms": [str(t) for t in terms], "g": str(g)}, "expect": {"next": str(nxt)}}
         results = {"kind": kind, "answer": ans, "methods_agree": True}
     elif kind == "time_decimal":
-        h = rng.randrange(2, 12)
-        m = rng.choice([5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55])
+        h = rng.randrange(2, 9)
+        m = rng.choice([3 * i for i in range(1, 20)])  # multiples of 3 keep the 2-dp hours exact
         total_min = h * 60 + m
         hours_s = "%.2f" % (Decimal(total_min) / 60)
         two_method(Decimal(total_min) / Decimal(60), Fraction(total_min, 60), "time_decimal two-method")  # exact quotient; display rounds to 2dp
@@ -786,9 +903,9 @@ def gen_school(rng, idx, cls, lang):
                     {"role": "assistant", "content": "\u09ae\u09bf\u09a8\u09bf\u099f\u0995\u09c7 \u0998\u09a3\u09cd\u099f\u09be\u09af\u09bc \u09b0\u09c2\u09aa\u09be\u09a8\u09cd\u09a4\u09b0\u09c7\u09b0 \u09a8\u09bf\u09af\u09bc\u09ae\u091f\u09be \u09a7\u09b0\u09c7 \u09a6\u09c7\u0996\u09bf\u2014\u09a7\u09be\u09aa\u09c7 \u09a7\u09be\u09aa\u09c7 \u09ac\u09b2\u09ac?"},
                     {"role": "user", "content": "\u09b9\u09cd\u09af\u09be\u0981, \u09a6\u09c7\u0996\u09be\u0993\u0964"}]
             target = ("\u09ad\u09c1\u09b2\u099f\u09be \u098f\u0996\u09be\u09a8\u09c7: %s \u0998\u09a3\u09cd\u099f\u09be %s \u09ae\u09bf\u09a8\u09bf\u099f \u09ae\u09be\u09a8\u09c7 %s \u0998\u09a3\u09cd\u099f\u09be \u09a8\u09af\u09bc\u2014\u09ae\u09bf\u09a8\u09bf\u099f\u0995\u09c7 \u09e7\u09ee\u09e6 \u09a6\u09bf\u09af\u09bc\u09c7 \u09ad\u09be\u0997 \u0995\u09b0\u09a4\u09c7 \u09b9\u09af\u09bc\u0964 "
-                      "%s \u09ae\u09bf\u09a8\u09bf\u099f = %s/\u09ec\u09e6 = %s \u0998\u09a3\u09cd\u099f\u09be, \u09a4\u09be\u0987 \u09b8\u09a0\u09bf\u0995 \u09b2\u09c7\u0996\u09be %s \u0998\u09a3\u09cd\u099f\u09be\u0964 "
+                      "%s \u09ae\u09bf\u09a8\u09bf\u099f = %s/\u09ec\u09e6 = %s \u0998\u09a3\u09cd\u099f\u09be, %s-\u098f\u09b0 \u09b8\u09a0\u09bf\u0995 \u09b2\u09c7\u0996\u09be %s \u0998\u09a3\u09cd\u099f\u09be\u0964 "
                       "\u09af\u09be\u099a\u09be\u0987: %s \u00d7 \u09ec\u09e6 = %s \u09ae\u09bf\u09a8\u09bf\u099f\u0964 \u09a6\u09c1\u0987-\u09aa\u09a6\u09cd\u09a7\u09a4\u09bf: \u09ae\u09bf\u09a8\u09bf\u099f\u2192\u09a6\u09b6\u09ae\u09bf\u0995 \u0986\u09b0 \u09a6\u09b6\u09ae\u09bf\u0995\u2192\u09ae\u09bf\u09a8\u09bf\u099f\u2014\u09a6\u09c1\u099f\u09cb\u0987 \u09ae\u09bf\u09b2\u09c7 \u09af\u09be\u09af\u09bc\u0964 \u09aa\u09c2\u09b0\u09cd\u09a3 \u09a8\u09cb\u099f: teacher_note\u0964") % (
-                bn(h), bn(m), bn(wrong), bn(m), bn(m), hours_s, hours_s, hours_s, bn(total_min))
+                bn(h), bn(m), bn(wrong), bn(m), bn(m), hours_s, name, hours_s, hours_s, bn(total_min))
             wp_text = "\n".join([
                 "\u09b6\u09bf\u0995\u09cd\u09b7\u0995\u09c7\u09b0 \u09a8\u09cb\u099f \u2014 \u09b8\u09ae\u09af\u09bc\u0995\u09c7 \u09a6\u09b6\u09ae\u09bf\u0995 \u0998\u09a3\u09cd\u099f\u09be \u09b9\u09bf\u09b8\u09c7\u09ac\u09c7 \u09b2\u09c7\u0996\u09be (\u0995\u09be\u09b2\u09cd\u09aa\u09a8\u09bf\u0995 \u0989\u09a6\u09be\u09b9\u09b0\u09a3)",
                 "",
@@ -804,9 +921,9 @@ def gen_school(rng, idx, cls, lang):
                     {"role": "assistant", "content": "Let me convert the minutes to a decimal of an hour carefully, step by step."},
                     {"role": "user", "content": "Yes, show the conversion."}]
             target = ("The error is here: %s hours %s minutes does not equal %s hours - minutes must be "
-                      "divided by 60. %s minutes = %s/60 = %s hours, so the correct entry is %s hours. "
+                      "divided by 60. %s minutes = %s/60 = %s hours, so %s's correct entry is %s hours. "
                       "Check: %s x 60 = %s minutes. Two methods: minutes-to-decimal and decimal-to-minutes "
-                      "both agree. Full note: teacher_note.") % (h, m, wrong, m, m, hours_s, hours_s, hours_s, total_min)
+                      "both agree. Full note: teacher_note.") % (h, m, wrong, m, m, hours_s, name, hours_s, hours_s, total_min)
             wp_text = "\n".join([
                 "Teacher note - time as decimal hours (fictional example)",
                 "",
@@ -826,7 +943,7 @@ def gen_school(rng, idx, cls, lang):
         pct = "%.1f" % (Decimal(a) / (Decimal(a) + Decimal(b)) * 100)
         kj = rng.randrange(2, 9)
         pct2 = "%.1f" % (Decimal(a) / (Decimal(a) + Decimal(b) + kj) * 100)
-        two_method(Decimal(pct), Fraction(100 * a, tt), "percent_comp two-method")
+        two_method(Decimal(a) / Decimal(tt) * 100, Fraction(100 * a, tt), "percent_comp two-method")  # exact; display rounds to 1dp
         if is_bn:
             msgs = [{"role": "user", "content": "\u0995\u09cd\u09b2\u09be\u09b8\u09c7 %s \u099c\u09a8 \u09ae\u09c7\u09af\u09bc\u09c7 \u0993 %s \u099c\u09a8 \u099b\u09c7\u09b2\u09c7\u0964 \u09ae\u09c7\u09af\u09bc\u09c7\u09b0\u09be \u0995\u09cd\u09b2\u09be\u09b8\u09c7\u09b0 \u0995\u09a4 \u09b6\u09a4\u09be\u0982\u09b6? %s \u099c\u09a8 \u09a8\u09a4\u09c1\u09a8 \u099b\u09c7\u09b2\u09c7 \u09ad\u09b0\u09cd\u09a4\u09bf \u09b9\u09b2\u09c7 \u099f\u09be \u0995\u09c0 \u09b9\u09ac\u09c7?" % (bn(a), bn(b), bn(kj))},
                     {"role": "assistant", "content": "\u09ae\u09cb\u099f \u0986\u0997\u09c7 \u09ac\u09c7\u09b0 \u0995\u09b0\u09bf, \u09a4\u09be\u09b0\u09aa\u09b0 \u09ad\u0997\u09cd\u09a8\u09be\u0982\u09b6\u2014\u09a6\u09c7\u0996\u09be\u09ac?"},
@@ -871,7 +988,7 @@ def gen_school(rng, idx, cls, lang):
         fixed = rng.choice([20000, 25000, 30000, 40000, 50000])
         divs = [x for x in (100, 125, 200, 250, 500, 625, 1000) if fixed % x == 0]
         div = rng.choice(divs)
-        ps = rng.randrange(300, 776, 25)
+        ps = rng.randrange(300, 976, 25)
         per = ps + div
         n = fixed // div
         two_method(Decimal(n), Fraction(fixed, per - ps), "linear two-method")
@@ -937,7 +1054,7 @@ def gen_school(rng, idx, cls, lang):
 # ---------------------------------------------------------------- family: secretariat
 def gen_secretariat(rng, idx):
     cid = "bn-gen-secretariat-%04d" % idx
-    office = rng.choice(OFFICES_BN)
+    office = topic_office_bn(rng)
     months_n = rng.choice([3, 4, 6])
     months_bn = {"3": "\u09e9", "4": "\u09ea", "6": "\u09ec"}[str(months_n)]
     budget = rng.randrange(300000, 900001, 5000)
@@ -1020,7 +1137,7 @@ def gen_secretariat(rng, idx):
 # ---------------------------------------------------------------- family: research
 def gen_research(rng, idx):
     cid = "en-gen-research-%04d" % idx
-    company = EN_COMPANIES[(idx * 7 + 3) % len(EN_COMPANIES)]
+    company = topic_company_en(rng, idx * 7 + 3)
     for _ in range(400):
         cl = rng.randrange(4000000, 9000001, 50000)
         narrow_r = Decimal(rng.randrange(185, 211)) / 100
@@ -1115,7 +1232,7 @@ def gen_research(rng, idx):
 def gen_puzzles(rng, idx):
     cid = "en-gen-puzzles-%04d" % idx
     d = "cases/" + cid
-    t0, d0, g = rng.randrange(2, 21), rng.randrange(2, 9), rng.randrange(1, 5)
+    t0, d0, g = rng.randrange(2, 61), rng.randrange(2, 21), rng.randrange(1, 10)
     terms = [t0]
     for i in range(4):
         terms.append(terms[-1] + d0 + i * g)
@@ -1177,7 +1294,7 @@ def make(fam, idx):
         fn, extra = gen_school, (cls, lang)
     else:
         fn, extra = FAMILY_DISPATCH[fam], ()
-    for attempt in range(120):
+    for attempt in range(240):
         bc, br = len(GEN_CASES), len(GEN_ROLES)
         rng = random.Random("craftly-r9-%s-%04d-%d" % (fam, idx, attempt))
         try:
@@ -1187,12 +1304,19 @@ def make(fam, idx):
             del GEN_ROLES[br:]
             continue
         tgts = [t for t in res if t != "TYPE public_statistics.gap"]
-        if any(t in SEEN_TARGETS for t in tgts):
+        hit = [t for t in tgts if t in SEEN_TARGETS]
+        if hit:
+            import os as _os
+            with open("/tmp/make_debug.log", "a") as _f:
+                _f.write("collision %s %04d attempt %d: %r\n" % (fam, idx, attempt, hit[0][:150]))
             del GEN_CASES[bc:]
             del GEN_ROLES[br:]
             continue
         SEEN_TARGETS.update(tgts)
         return res
+    import os as _os
+    with open("/tmp/make_debug.log", "a") as _f:
+        _f.write("EXHAUSTED %s %04d after 120 attempts\n" % (fam, idx))
     raise RuntimeError("make exhausted: %s %04d" % (fam, idx))
 
 

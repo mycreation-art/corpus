@@ -848,7 +848,7 @@ for c in cases:
     elif kind == "time_decimal":
         perturbed["m"] = str(int(params["m"]) + 5)
     elif kind == "percent_comp":
-        perturbed["a"] = "%.2f" % (money(params["a"]) + money("1"))
+        perturbed["a"] = "%.2f" % (money(params["a"]) + money("5"))  # +1 can be masked by 1-dp rounding (93.75 vs 93.827 both -> 93.8)
     elif kind == "linear":
         perturbed["fixed"] = "%.2f" % (money(params["fixed"]) + money("1000"))
     elif kind == "refs":
