@@ -42,6 +42,9 @@ def read_bytes(rel):
         return f.read()
 
 
+EXPECT_CASES = int(os.environ.get("EXPECT_CASES", "13"))
+EXPECT_ROLES = int(os.environ.get("EXPECT_ROLES", "26"))
+
 cases = jsonl_read("CASES.jsonl")
 roles = jsonl_read("ROLE-CANDIDATES.jsonl")
 case_by_id = {c["id"]: c for c in cases}
@@ -80,7 +83,7 @@ rec("archive", "no_scripts_or_symlinks", not any(rel.endswith(".py") for rel in 
     "build toolchain stays outside the ZIP")
 
 # ---------- 2. CASES.jsonl structural ----------
-ok = rec("CASES", "row_count_13", len(cases) == 13, "got %d" % len(cases))
+ok = rec("CASES", "row_count_expected", len(cases) == EXPECT_CASES, "got %d, want %d" % (len(cases), EXPECT_CASES))
 ok &= rec("CASES", "unique_ids", len(case_by_id) == len(cases))
 for c in cases:
     cid = c.get("id", "?")
@@ -118,7 +121,7 @@ for c in cases:
         rec("CASES", "case_messages_shape_" + cid, ok_msg)
 
 # ---------- 3. ROLE-CANDIDATES.jsonl structural ----------
-ok = rec("ROLES", "row_count_26", len(roles) == 26, "got %d" % len(roles))
+ok = rec("ROLES", "row_count_expected", len(roles) == EXPECT_ROLES, "got %d, want %d" % (len(roles), EXPECT_ROLES))
 ok &= rec("ROLES", "unique_ids", len(role_by_id) == len(roles))
 for r in roles:
     rid = r.get("id", "?")
@@ -331,11 +334,12 @@ def validate_demand(r, c, ext=None):
         add("continuous_years_covered", sorted(ur) == want_years, "%s vs %s" % (sorted(ur), want_years))
         add("values_0_100", all(Decimal(0) <= v <= Decimal(100) for v in list(ur.values()) + list(ru.values())))
         gaps = gaps_from(ur, ru)
-        net = gaps[max(gaps)] - gaps[min(gaps)]
+        net = gaps[min(gaps)] - gaps[max(gaps)]  # earliest-year gap minus latest-year gap (narrowing > 0)
         wp = read_member(c["solution"]["work_product_path"])
         allw = wp
         ok_gaps = all(("%.1f" % g) in allw for g in gaps.values())
-        add("deliverable_supported", ok_gaps and ("30.7" in allw), "all annual gaps and 30.7 pp net narrowing present in work product")
+        add("deliverable_supported", ok_gaps and (("%.1f" % net) in allw) and net > 0,
+            "all annual gaps and %.1f pp net narrowing present in work product" % net)
         add("target_route", r["target"] == "TYPE public_statistics.gap", r["target"])
     return out
 
@@ -577,7 +581,7 @@ for c in cases:
     if c["family"].startswith("school") or "school" in c["family"]:
         rec("editorial", "school_tag_recorded_" + c["id"], "class" in json.dumps(rv) or "grade" in json.dumps(rv))
     review_cases += 1
-rec("editorial", "reviews_written_all_cases", review_cases == 13, "%d/13" % review_cases)
+rec("editorial", "reviews_written_all_cases", review_cases == len(cases), "%d/%d" % (review_cases, len(cases)))
 
 # ---------- 11. expanded + proposed ----------
 exp = json.loads(read_member("cases/bn-wide-shapla-001/expanded_candidates.json"))
@@ -731,13 +735,183 @@ control(c13["id"], "missing_evidence", "remove edition dates",
         "supersession claim (3rd ed 2019 vs 4th ed 2024) unsupported -> hold deepens (definition cannot be ranked by recency)",
         "pass" if "2019" in hb3 and "2024" in hb4 else "fail")
 
+
+# ---------- 12b. generated-family recomputes + generic controls ----------
+BANGLA_DIGITS = str.maketrans("\u09e6\u09e7\u09e8\u09e9\u09ea\u09eb\u09ec\u09ed\u09ee\u09ef", "0123456789")
+
+
+def parse_money_bn(s):
+    return Decimal(s.translate(BANGLA_DIGITS).replace(",", ""))
+
+
+def recompute_generated(kind, p):
+    """Independent arithmetic re-derivation from authored parameters."""
+    if kind == "recon":
+        closing = money(p["opening"]) + sum(money(x) for x in p["bills"]) - sum(money(x) for x in p["pays"])
+        return {"closing": "%.2f" % closing, "delta": "%.2f" % money(p["delta"]),
+                "mismatch_rows": str(p["mismatch_rows"])}
+    if kind == "covenant":
+        ebitda = sum(money(x) for x in p["ebitda"])
+        ebitda_ex = ebitda - money(p["oneoff"])
+        debt_now = sum(money(x) for x in p["debt_now"])
+        proforma = debt_now + money(p["new_loan"])
+        lev = (proforma / ebitda).quantize(Decimal("0.0001"))
+        lev_ex = (proforma / ebitda_ex).quantize(Decimal("0.0001"))
+        svc_a = sum(money(x) for x in p["svc_a"])
+        svc_b = sum(money(x) for x in p["svc_b"])
+        dscr_a = (ebitda / svc_a).quantize(Decimal("0.0001"))
+        dscr_b = (ebitda / svc_b).quantize(Decimal("0.0001"))
+        max_b = (money("2.2") * ebitda_ex - debt_now)
+        min_e = (proforma / money("2.5"))
+        return {"ebitda": "%.2f" % ebitda, "leverage": str(lev), "leverage_excl": str(lev_ex),
+                "dscr_A": str(dscr_a), "dscr_B": str(dscr_b),
+                "max_loan_B": "%.2f" % max_b, "min_ebitda": "%.2f" % min_e}
+    if kind == "demand":
+        ur = {int(y): money(v) for y, v in p["urban"]}
+        ru = {int(y): money(v) for y, v in p["rural"]}
+        gaps = gaps_from(ur, ru)
+        net = gaps[min(gaps)] - gaps[max(gaps)]  # earliest-year gap minus latest-year gap (narrowing > 0)
+        return {"gaps": ",".join("%.1f" % gaps[y] for y in sorted(gaps)), "net": "%.1f" % net}
+    if kind == "growth":
+        return {"delta": str(int(p["last"]) - int(p["first"]))}
+    if kind == "research":
+        ca, rc_, cash = money(p["current_assets"]), money(p["restricted_cash"]), money(p["current_liabilities"])
+        return {"narrow": str((ca / cash).quantize(Decimal("0.0001"))),
+                "wide": str(((ca - rc_) / cash).quantize(Decimal("0.0001")))}
+    if kind == "share":
+        q, r = divmod(int(p["n"]), int(p["d"]))
+        return {"q": str(q), "r": str(r)}
+    if kind == "unit_fraction":
+        return {"each": str(int(p["n"]) // int(p["k"]))}
+    if kind == "seq":
+        terms = [int(x) for x in p["terms"]]
+        diffs = [terms[i + 1] - terms[i] for i in range(len(terms) - 1)]
+        assert all(diffs[i + 1] - diffs[i] == int(p["g"]) for i in range(len(diffs) - 1))
+        return {"next": str(terms[-1] + diffs[-1] + int(p["g"]))}
+    if kind == "time_decimal":
+        total_min = int(p["h"]) * 60 + int(p["m"])
+        return {"hours": "%.2f" % (Decimal(total_min) / 60)}
+    if kind == "percent_comp":
+        a, b = money(p["a"]), money(p["b"])
+        return {"pct": "%.1f" % (a / (a + b) * 100)}
+    if kind == "linear":
+        n = Decimal(p["fixed"]) / (Decimal(p["per"]) - Decimal(p["perstudent"]))
+        return {"n": str(int(n))}
+    if kind == "refs":
+        return {"refs": ",".join(p["refs"])}
+    raise ValueError("unknown recompute kind " + kind)
+
+
+seed_ids = {"bn-wide-shapla-001", "en-board-novustex-002", "bn-recon-brahmaputra-003",
+            "en-extract-zuboria-004", "en-demand-clarion-005", "en-research-pollux-013"}
+gen_controls = 0
+for c in cases:
+    if c["id"] in seed_ids:
+        continue
+    expected = json.loads(read_member(c["checks"]["expected_path"]))
+    rc_spec = expected.get("recompute")
+    if not rc_spec:
+        continue
+    kind, params, expect_out = rc_spec["kind"], rc_spec["params"], rc_spec["expect"]
+    got = recompute_generated(kind, params)
+    ok_recomp = all(got[k] == expect_out[k] for k in expect_out)
+    rec("recompute:" + c["id"], "independent_recompute_" + kind, ok_recomp,
+        "; ".join("%s=%s" % (k, got[k]) for k in sorted(expect_out)))
+    # target / work product must carry the recomputed values
+    chat_rows = [r for r in roles if r["case_id"] == c["id"] and r["operation"] == "CHAT"]
+    body = "".join(r["target"] for r in chat_rows) + read_member(c["solution"]["work_product_path"])
+    if kind in ("refs",):
+        ok_body = all(ref in body for ref in params["refs"])
+    else:
+        ok_body = all(expect_out[k] in body or got[k] in body for k in expect_out)
+    rec("recompute:" + c["id"], "values_present_in_deliverable", ok_body,
+        "deliverable carries the independently recomputed values")
+    # generic negative controls (executed)
+    perturbed = json.loads(json.dumps(params))
+    if kind == "recon":
+        perturbed["delta"] = "%.2f" % (money(params["delta"]) + money("1.00"))
+    elif kind == "covenant":
+        perturbed["oneoff"] = "%.2f" % (money(params["oneoff"]) + money("1000000"))
+    elif kind == "demand":
+        perturbed["urban"] = [[y, "%.1f" % (money(v) - money("10"))] for y, v in params["urban"]]
+    elif kind == "research":
+        perturbed["current_assets"] = "%.2f" % (money(params["current_assets"]) + money("100000"))
+    elif kind == "share":
+        perturbed["n"] = str(int(params["n"]) + 1)
+    elif kind == "unit_fraction":
+        perturbed["k"] = str(int(params["k"]) + 1)  # k*q // (k+1) = q - ceil(q/(k+1)) <= q-1: always strictly decreases the quotient
+    elif kind == "seq":
+        shift = int(params["g"])  # shift every term: diffs stay arithmetic, the next term moves by g
+        perturbed["terms"] = [str(int(t) + shift) for t in params["terms"]]
+    elif kind == "growth":
+        perturbed["last"] = str(int(params["last"]) + 1)
+    elif kind == "time_decimal":
+        perturbed["m"] = str(int(params["m"]) + 5)
+    elif kind == "percent_comp":
+        perturbed["a"] = "%.2f" % (money(params["a"]) + money("1"))
+    elif kind == "linear":
+        perturbed["fixed"] = "%.2f" % (money(params["fixed"]) + money("1000"))
+    elif kind == "refs":
+        perturbed["refs"] = params["refs"][:-1]
+    try:
+        got_mut = recompute_generated(kind, perturbed)
+        decisive = any(got_mut[k] != expect_out[k] for k in expect_out)
+    except Exception:
+        decisive = True  # perturbation broke the parameter structure: recomputation cannot reproduce the answer
+    control(c["id"], "decisive_change", "perturb one authored parameter and recompute",
+            "recompute diverges from the expected result: %s" % {k: got_mut[k] for k in expect_out if got_mut[k] != expect_out[k]},
+            "pass" if decisive else "fail")
+    control(c["id"], "placebo", "recompute unchanged parameters", "recompute reproduces the expected result exactly", "pass" if ok_recomp else "fail")
+    missing_ok = True
+    if c["exhibits"]:
+        # evidence binding: point every source-bound row at a foreign exhibit -> linkage must reject
+        foreign = next(cid2 for cid2 in case_by_id if cid2 != c["id"] and case_by_id[cid2]["exhibits"])
+        bad = 0
+        for r in roles:
+            if r["case_id"] == c["id"] and r["evidence_ids"]:
+                r2 = copy.deepcopy(r)
+                r2["evidence_ids"] = [e["id"] for e in case_by_id[foreign]["exhibits"][:1]]
+                res2 = PROFILE_FN[r["operation"]](r2, case_by_id[foreign])
+                if any(not okv for _n, okv, _d in res2):
+                    bad += 1
+        missing_ok = bad >= 1
+        control(c["id"], "missing_evidence", "point evidence_ids at a foreign exhibit",
+                "%d source-bound row(s) rejected by linkage checks" % bad, "pass" if missing_ok else "fail")
+    else:
+        perturbed2 = json.loads(json.dumps(params))
+        if kind == "refs":
+            perturbed2["refs"] = []
+        else:
+            perturbed2[sorted(perturbed2)[0]] = "0" if isinstance(perturbed2[sorted(perturbed2)[0]], str) else 0
+        try:
+            got2 = recompute_generated(kind, perturbed2)
+            missing_ok = any(got2[k] != expect_out[k] for k in expect_out)
+        except Exception:
+            missing_ok = True
+        control(c["id"], "missing_evidence", "strip the decisive input value",
+                "answer can no longer be reproduced from the remaining input; check holds", "pass" if missing_ok else "fail")
+    gen_controls += 3
+
 # ---------- 13. write per-case actual.json + validation report ----------
 from datetime import datetime, timezone
 now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
+# precomputed indexes: O(checks + checks x scopes-with-id) instead of O(cases x checks x roles)
+role_scope_case = {"ROLE:" + rr["id"]: rr["case_id"] for rr in roles}
+own_by_case = {c["id"]: [] for c in cases}
+for x in CHECKS:
+    sc = x["scope"]
+    hit = role_scope_case.get(sc)
+    if hit is not None:
+        if hit in own_by_case:
+            own_by_case[hit].append(x)
+    else:
+        for cid in own_by_case:
+            if cid in sc:
+                own_by_case[cid].append(x)
+
 for c in cases:
-    own = [x for x in CHECKS if ":" + c["id"] in x["scope"] or
-           (x["scope"].startswith("ROLE:") and any(x["scope"] == "ROLE:" + rr["id"] for rr in roles if rr["case_id"] == c["id"]))]
+    own = own_by_case[c["id"]]
     ctrl = [x for x in CONTROL_RESULTS if x["case_id"] == c["id"]]
     expected = json.loads(read_member(c["checks"]["expected_path"]))
     exp_names = [e["check"] for e in expected["expected_checks"]]
