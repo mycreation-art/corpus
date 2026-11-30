@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import STAGING, PROMPT_PATH, jsonl_read, read_member, read_bytes, member_path, write_json_member, write_member
 
-OUT_ZIP = "/workspace/corpus_build/corpus.zip"
+OUT_ZIP = os.environ.get("ZIP_OUT", "/workspace/corpus_build/corpus.zip")
 
 
 def money(s):
@@ -222,7 +222,12 @@ write_member("coverage.json", json.dumps(coverage, ensure_ascii=False, indent=2)
 members.append("coverage.json")
 members = sorted(set(members))
 
-batch_id = "craftly-r9-v16-%s-%s" % (datetime.now(timezone.utc).strftime("%Y%m%d"), uuid.uuid4().hex[:8])
+_zo = os.environ.get("ZIP_OUT")
+if _zo:  # per-zip deterministic batch id derived from the zip file name
+    _tag = os.path.splitext(os.path.basename(_zo))[0].replace("corpus-", "")
+    batch_id = "craftly-r9-v16-z%s-%s" % (_tag, datetime.now(timezone.utc).strftime("%Y%m%d"))
+else:
+    batch_id = "craftly-r9-v16-%s-%s" % (datetime.now(timezone.utc).strftime("%Y%m%d"), uuid.uuid4().hex[:8])
 manifest = {
     "schema": "craftly.external-corpus.intake.v1",
     "prompt_version": "r9-craftly-cloud-messy-intake-v9",
