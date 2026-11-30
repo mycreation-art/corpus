@@ -24,6 +24,7 @@ GEN_ROLES = []
 TC = {"allowed_tools": [], "required": False}
 BANGLA = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
 SEEN_TARGETS = set()
+SEEN_EBITDA = set()  # (ebitda, oneoff) pairs already used in any corpus zip
 COUNTERS = {}
 BANNED_IN_ROLES = ("review", "score", "editorial", "class_", "learner_understanding")
 
@@ -614,11 +615,13 @@ def gen_covenant(rng, idx):
         new_loan = rng.randrange(5000000, 12000001, 250000)
         proforma = debt_now + new_loan
         target_lev = Decimal(rng.randrange(2250, 2451)) / 1000
-        ebitda_ex = int((Decimal(proforma) / target_lev / 50000).to_integral_value()) * 50000
+        ebitda_ex = int((Decimal(proforma) / target_lev / 5000).to_integral_value()) * 5000
         if ebitda_ex < 6000000:
             continue
-        oneoff = rng.randrange(500000, 2000001, 50000)
+        oneoff = rng.randrange(500000, 2000001, 5000)
         ebitda = ebitda_ex + oneoff
+        if (ebitda, oneoff) in SEEN_EBITDA:
+            continue
         lev = (Decimal(proforma) / Decimal(ebitda)).quantize(Decimal("0.0001"))
         lev_ex = (Decimal(proforma) / Decimal(ebitda_ex)).quantize(Decimal("0.0001"))
         if not (Decimal("2.25") < lev_ex < Decimal("2.45")):
@@ -638,6 +641,7 @@ def gen_covenant(rng, idx):
     else:
         raise RuntimeError("covenant draws exhausted %04d" % idx)
     min_e = (Decimal(proforma) / Decimal("2.5"))
+    SEEN_EBITDA.add((ebitda, oneoff))
     two_method(Decimal(ebitda_ex), Fraction(ebitda - oneoff), "covenant ebitda_ex two-method")
     two_method(Decimal(proforma), Fraction(debt_now + new_loan), "covenant proforma two-method")
 
